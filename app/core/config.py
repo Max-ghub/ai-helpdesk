@@ -14,5 +14,9 @@ class Settings(BaseSettings):
     debug: bool = False
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"] = "INFO"
 
+    model_provider: str
+    model_code: str
+    model_api_key: str
+
 
 settings = Settings()
