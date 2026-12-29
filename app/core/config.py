@@ -18,5 +18,10 @@ class Settings(BaseSettings):
     model_code: str
     model_api_key: str
 
+    qdrant_url: str
+    
+    embedding_model: str
+    embedding_device: str
+
 
 settings = Settings()
