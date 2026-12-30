@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.core.logging import configure_logging
 
 from app.api.chat import router as chat_router
+from app.services.qdrant import ensure_collection
 
 configure_logging(settings.log_level)
 
@@ -30,7 +31,12 @@ async def lifespan(app: FastAPI):
 
         app.state.embed = SentenceTransformer(
             model_name_or_path=settings.embedding_model,
-            device=settings.embedding_device,
+            device=settings.embedding_device.lower(),
+        )
+
+        await ensure_collection(
+            app.state.qdrant,
+            app.state.embed.get_embedding_dimension(),
         )
 
         yield
