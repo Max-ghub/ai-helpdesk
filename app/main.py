@@ -9,6 +9,7 @@ from app.core.config import settings
 from app.core.logging import configure_logging
 
 from app.api.chat import router as chat_router
+from app.services.indexing import index_documents
 from app.services.qdrant import ensure_collection
 
 configure_logging(settings.log_level)
@@ -37,6 +38,11 @@ async def lifespan(app: FastAPI):
         await ensure_collection(
             app.state.qdrant,
             app.state.embed.get_embedding_dimension(),
+        )
+
+        await index_documents(
+            app.state.qdrant,
+            app.state.embed
         )
 
         yield

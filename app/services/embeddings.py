@@ -1,15 +1,20 @@
+import numpy as np
 from sentence_transformers import SentenceTransformer
 
 
 def encode_documents(
-    document: list[str],
+    documents: list[str],
     embed: SentenceTransformer,
-):
-    return embed.encode_document(document, normalize_embeddings=True)
+) -> np.ndarray:
+    return np.asarray(
+        embed.encode_document(documents, normalize_embeddings=True)
+    )
 
 
 def encode_query(
     query: str,
     embed: SentenceTransformer,
-):
-    return embed.encode_query(query, normalize_embeddings=True)
+) -> np.ndarray:
+    return np.asarray(
+        embed.encode_query(query, normalize_embeddings=True)
+    )
