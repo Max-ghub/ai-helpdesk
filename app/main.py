@@ -40,10 +40,10 @@ async def lifespan(app: FastAPI):
             app.state.embed.get_embedding_dimension(),
         )
 
-        await index_documents(
-            app.state.qdrant,
-            app.state.embed
-        )
+        # await index_documents(
+        #     app.state.qdrant,
+        #     app.state.embed
+        # )
 
         yield
     finally:

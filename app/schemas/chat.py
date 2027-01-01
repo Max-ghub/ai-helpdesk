@@ -10,3 +10,4 @@ class ChatRequest(BaseModel):
 class ChatResponse(BaseModel):
     request_id: UUID
     answer: str
+    sources: list[str]
